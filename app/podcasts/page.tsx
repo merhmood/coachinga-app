@@ -1,37 +1,68 @@
-// Add your YouTube video IDs from https://www.youtube.com/@agreementpodcast
-const PODCAST_EPISODES = [
+// Add your media sources
+const MEDIA_CONTENTS = [
   {
-    id: "dQw4w9WgXcQ",
-    title: "The Disagreement (this agreement) Sessions — Episode 1",
-    description:
-      "Weekly 30-minute interviews with faith, community & industry leaders discussing Mindset vs. Material.",
+    id: "spotify-episode",
+    type: "spotify",
+    spotifyId: "0Z59Tc0Cw9B8LLN4SBWsLV",
+    title: "Latest Podcast Episode on Spotify",
+    description: "Tune in to our latest conversation on Spotify.",
   },
   {
-    id: "jNQXAC9IVRw",
-    title: "The Disagreement (this agreement) Sessions — Episode 2",
-    description:
-      "Professional, minimalist studio audio. Engaging conversations to spark immediate mindset shifts.",
-  },
-  {
-    id: "9bZkp7q19f0",
-    title: "The Disagreement (this agreement) Sessions — Episode 3",
-    description:
-      "Faith, community & industry leaders on mindset engineering and intentional growth.",
+    id: "youtube-playlist",
+    type: "youtube_playlist",
+    playlistId: "PLFEcRDf9uErbluqOhFcQsOXRUvRnBZ15N",
+    title: "The Disagreement (this agreement) Sessions – Full Playlist",
+    description: "Watch all our podcast episodes on YouTube.",
   },
 ];
 
-function YouTubeEmbed({ videoId, title }: { videoId: string; title: string }) {
-  return (
-    <div className="aspect-video w-full overflow-hidden rounded-xl bg-[var(--surface)]">
-      <iframe
-        src={`https://www.youtube.com/embed/${videoId}?rel=0`}
-        title={title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        className="h-full w-full"
-      />
-    </div>
-  );
+function MediaEmbed({ item }: { item: any }) {
+  if (item.type === "youtube_video") {
+    return (
+      <div className="aspect-video w-full overflow-hidden rounded-xl bg-[var(--surface)]">
+        <iframe
+          src={`https://www.youtube.com/embed/${item.videoId}?rel=0`}
+          title={item.title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          className="h-full w-full"
+        />
+      </div>
+    );
+  }
+
+  if (item.type === "youtube_playlist") {
+    return (
+      <div className="aspect-video w-full overflow-hidden rounded-xl bg-[var(--surface)]">
+        <iframe
+          src={`https://www.youtube.com/embed/videoseries?list=${item.playlistId}`}
+          title={item.title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          className="h-full w-full"
+        />
+      </div>
+    );
+  }
+
+  if (item.type === "spotify") {
+    return (
+      <div className="w-full overflow-hidden rounded-xl bg-[var(--surface)]">
+        <iframe
+          style={{ borderRadius: "12px" }}
+          src={`https://open.spotify.com/embed/episode/${item.spotifyId}?utm_source=generator`}
+          width="100%"
+          height="352"
+          frameBorder="0"
+          allowFullScreen
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+        ></iframe>
+      </div>
+    );
+  }
+
+  return null;
 }
 
 export default function PodcastsPage() {
@@ -57,17 +88,17 @@ export default function PodcastsPage() {
       </div>
 
       <div className="mt-16 space-y-16">
-        {PODCAST_EPISODES.map((episode) => (
-          <section key={episode.id} className="scroll-mt-24">
+        {MEDIA_CONTENTS.map((item) => (
+          <section key={item.id} className="scroll-mt-24">
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/50 p-6 sm:p-8">
               <h2 className="font-display text-2xl font-semibold text-[var(--foreground)] sm:text-3xl">
-                {episode.title}
+                {item.title}
               </h2>
               <p className="mt-2 text-[var(--foreground)]/70">
-                {episode.description}
+                {item.description}
               </p>
               <div className="mt-6">
-                <YouTubeEmbed videoId={episode.id} title={episode.title} />
+                <MediaEmbed item={item} />
               </div>
             </div>
           </section>
@@ -75,7 +106,7 @@ export default function PodcastsPage() {
       </div>
 
       <p className="mt-12 text-center text-sm text-[var(--foreground)]/50">
-        Replace the video IDs above with your actual episode IDs from{" "}
+        Discover more content at{" "}
         <a
           href="https://www.youtube.com/@agreementpodcast"
           target="_blank"

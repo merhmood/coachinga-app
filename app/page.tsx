@@ -11,9 +11,8 @@ export default function Home() {
           <p className="mb-4 text-sm font-medium uppercase tracking-widest text-[var(--accent)]">
             Author • Coaching • Speaking
           </p>
-          <h1 className="font-display text-5xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-6xl md:text-7xl lg:text-8xl">
-            Shift Your{" "}
-            <span className="gradient-text">Perspective.</span>
+          <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-6xl md:text-7xl lg:text-8xl">
+            Shift Your <span className="gradient-text">Perspective.</span>
             <br />
             Transform Your World.
           </h1>
