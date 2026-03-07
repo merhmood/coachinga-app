@@ -12,17 +12,10 @@ export default function AboutPage() {
       {/* Bio Header */}
       <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
         <div className="space-y-8">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[var(--surface)]">
-            <img
-              src="/headshot-1.jpeg"
-              alt="Oluwaseun Opoola"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="relative aspect-square overflow-hidden rounded-2xl bg-[var(--surface)]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[var(--surface)] shadow-xl">
             <img
               src="/headshot-2.jpeg"
-              alt="Oluwaseun Opoola speaking"
+              alt="Oluwaseun Opoola"
               className="h-full w-full object-cover"
             />
           </div>

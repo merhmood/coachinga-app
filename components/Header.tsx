@@ -27,7 +27,7 @@ export default function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="text-xl font-bold tracking-tight text-[var(--foreground)] transition hover:text-[var(--accent)]"
+          className="font-logo text-3xl font-medium text-[var(--foreground)] transition hover:text-[var(--accent)]"
         >
           coachseunopoola
         </Link>

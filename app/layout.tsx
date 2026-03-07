@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Outfit } from "next/font/google";
+import { Geist, Geist_Mono, Outfit, Sacramento } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -20,6 +19,12 @@ const outfit = Outfit({
   subsets: ["latin"],
 });
 
+const sacramento = Sacramento({
+  weight: "400",
+  variable: "--font-sacramento",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Coach Seun Opoola | Coaching, Speaking & Literature for Growth",
   description:
@@ -34,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} antialiased min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${sacramento.variable} antialiased min-h-screen flex flex-col`}
         suppressHydrationWarning
       >
         <Header />
