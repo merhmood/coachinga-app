@@ -2,16 +2,24 @@ import Link from "next/link";
 
 const internalLinks = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/podcasts", label: "Podcasts" },
   { href: "/ebooks", label: "Bookshop" },
-  { href: "/blog", label: "Blog" },
   { href: "/discovery", label: "Discovery Session" },
 ];
 
 const externalLinks = [
-  { href: "https://oluwasingapore.blogspot.com/?m=1", label: "Blog (Oluwasingapore)" },
-  { href: "https://www.youtube.com/@agreementpodcast", label: "YouTube" },
-  { href: "http://bit.ly/4pIElLs", label: "The Middle of Everything" },
+  { href: "https://www.instagram.com/oluwaseunlifted/", label: "Instagram" },
+  { href: "https://x.com/Singapore6", label: "X (Twitter)" },
+  { href: "http://www.youtube.com/@agreementpodcast", label: "YouTube" },
+  {
+    href: "https://www.amazon.co.uk/dp/B0G5K6G372",
+    label: "Amazon Author Page",
+  },
+  {
+    href: "https://open.spotify.com/user/31gy327g4va3p4yzaitzua3hkloq",
+    label: "Podcast (Spotify)",
+  },
 ];
 
 export default function Footer() {
@@ -19,7 +27,7 @@ export default function Footer() {
     <footer className="border-t border-[var(--border)] bg-[var(--surface)]/50">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="text-center lg:text-left">
+          <div className="text-center lg:text-left max-w-md">
             <Link
               href="/"
               className="text-lg font-bold text-[var(--foreground)] hover:text-[var(--accent)]"
@@ -29,16 +37,17 @@ export default function Footer() {
             <p className="mt-1 text-sm font-medium text-[var(--foreground)]/80">
               Oluwaseun Opoola · Coach Seun Opoola (cso)
             </p>
-            <p className="mt-2 text-sm text-[var(--foreground)]/60">
-              To catalyze a global shift in consciousness by empowering
-              individuals to rewire their mindsets through transformative
-              literature and expert guidance.
+            <p className="mt-2 text-sm text-[var(--foreground)]/60 leading-relaxed">
+              Oluwaseun Opoola is a UK-based coach, speaker, mentor, and author
+              of The Middle of Everything. He combines strategic thinking with
+              faith-driven personal development to help individuals navigate
+              life transitions.
             </p>
             <a
-              href="mailto:agreementpodcast@gmail.com"
+              href="mailto:info@coachseunopoola.co.uk"
               className="mt-3 inline-block text-sm font-medium text-[var(--accent)] hover:underline"
             >
-              agreementpodcast@gmail.com
+              info@coachseunopoola.co.uk
             </a>
           </div>
           <div className="flex flex-col gap-6 sm:flex-row sm:justify-center lg:gap-12">
@@ -81,8 +90,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-10 border-t border-[var(--border)] pt-8 text-center text-sm text-[var(--foreground)]/50">
-          © {new Date().getFullYear()} Oluwaseun Opoola (coachseunopoola). All
-          rights reserved.
+          ©️ 2026 Oluwaseun Opoola | All Rights Reserved
+          <br />
+          Author | Coach | Speaker
         </div>
       </div>
     </footer>

@@ -20,7 +20,7 @@ const BOOKS: Book[] = [
       "By Oluwaseun Opoola. A compelling journey through life's hardest moments and finding a path to healing. Hardcover release on 5 Dec. 2025.",
     price: null,
     format: "Hardcover",
-    link: "https://shop.ingramspark.com/b/084?params=FoUYA7mBNtAlVCe4SYlz4WnB5ryDgCiRIFIytmTL392",
+    link: "https://www.amazon.co.uk/dp/B0G5K6G372",
     isExternal: true,
     image: "/middle-of-everything.png",
   },
@@ -106,7 +106,7 @@ export default function BooksPage() {
                     rel="noopener noreferrer"
                     className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition glow-hover text-center"
                   >
-                    Purchase via IngramSpark
+                    Purchase via Amazon
                   </a>
                 ) : (
                   <Link

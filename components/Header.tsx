@@ -6,9 +6,14 @@ import { useState } from "react";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/podcasts", label: "Podcasts" },
   { href: "/ebooks", label: "Bookshop" },
-  { href: "/blog", label: "Blog" },
+  {
+    href: "https://open.spotify.com/user/31gy327g4va3p4yzaitzua3hkloq",
+    label: "Podcast",
+    isExternal: true,
+  },
   { href: "/discovery", label: "Discovery Session" },
 ];
 
@@ -31,6 +36,9 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
+              {...(link.isExternal
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
               className={`text-sm font-medium transition ${
                 pathname === link.href
                   ? "text-[var(--accent)]"
@@ -80,6 +88,9 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
+                {...(link.isExternal
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 onClick={() => setMobileOpen(false)}
                 className={`rounded-lg px-3 py-2 text-sm font-medium ${
                   pathname === link.href
