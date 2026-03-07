@@ -9,12 +9,13 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/podcasts", label: "Podcasts" },
   { href: "/ebooks", label: "Bookshop" },
+  { href: "/discovery", label: "Discovery Session" },
   {
     href: "https://open.spotify.com/user/31gy327g4va3p4yzaitzua3hkloq",
-    label: "Podcast",
+    label: "Spotify",
     isExternal: true,
+    isButton: true,
   },
-  { href: "/discovery", label: "Discovery Session" },
 ];
 
 export default function Header() {
@@ -39,12 +40,23 @@ export default function Header() {
               {...(link.isExternal
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className={`text-sm font-medium transition ${
-                pathname === link.href
-                  ? "text-[var(--accent)]"
-                  : "text-[var(--foreground)]/80 hover:text-[var(--accent)]"
-              }`}
+              className={
+                link.isButton
+                  ? "flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-[var(--background)] transition glow-hover"
+                  : `text-sm font-medium transition ${
+                      pathname === link.href
+                        ? "text-[var(--accent)]"
+                        : "text-[var(--foreground)]/80 hover:text-[var(--accent)]"
+                    }`
+              }
             >
+              {link.isButton && (
+                <img
+                  src="/spotify-logo.png"
+                  alt=""
+                  className="h-4 w-4 brightness-0"
+                />
+              )}
               {link.label}
             </Link>
           ))}
@@ -92,12 +104,23 @@ export default function Header() {
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-lg px-3 py-2 text-sm font-medium ${
-                  pathname === link.href
-                    ? "bg-[var(--accent)]/10 text-[var(--accent)]"
-                    : "text-[var(--foreground)]/80 hover:bg-[var(--surface)]"
-                }`}
+                className={
+                  link.isButton
+                    ? "mt-2 flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2 text-center text-sm font-semibold text-[var(--background)] transition"
+                    : `rounded-lg px-3 py-2 text-sm font-medium ${
+                        pathname === link.href
+                          ? "bg-[var(--accent)]/10 text-[var(--accent)]"
+                          : "text-[var(--foreground)]/80 hover:bg-[var(--surface)]"
+                      }`
+                }
               >
+                {link.isButton && (
+                  <img
+                    src="/spotify-logo.png"
+                    alt=""
+                    className="h-4 w-4 brightness-0"
+                  />
+                )}
                 {link.label}
               </Link>
             ))}

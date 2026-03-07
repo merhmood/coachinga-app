@@ -18,7 +18,7 @@ const externalLinks = [
   },
   {
     href: "https://open.spotify.com/user/31gy327g4va3p4yzaitzua3hkloq",
-    label: "Podcast (Spotify)",
+    label: "Spotify",
   },
 ];
 
