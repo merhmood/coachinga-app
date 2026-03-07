@@ -31,7 +31,7 @@ export default function Home() {
               href="/about"
               className="w-full rounded-full border-2 border-[var(--border)] px-8 py-4 text-center font-semibold text-[var(--foreground)] transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 sm:w-auto"
             >
-              About Seun
+              About Oluwaseun
             </Link>
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function Home() {
               <img
                 src="/headshot-1.jpeg"
                 alt="Oluwaseun Opoola"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/60 to-transparent" />
             </div>

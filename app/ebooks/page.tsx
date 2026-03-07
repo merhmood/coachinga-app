@@ -7,6 +7,7 @@ interface Book {
   price: number | null;
   format: string;
   link?: string;
+  selarLink?: string;
   isExternal?: boolean;
   image?: string;
 }
@@ -21,6 +22,7 @@ const BOOKS: Book[] = [
     price: null,
     format: "Hardcover",
     link: "https://www.amazon.co.uk/dp/B0G5K6G372",
+    selarLink: "https://selar.com/j7873y2353",
     isExternal: true,
     image: "/middle-of-everything.png",
   },
@@ -91,27 +93,32 @@ export default function BooksPage() {
               <p className="mt-2 flex-1 text-sm text-[var(--foreground)]/70">
                 {book.description}
               </p>
-              <div className="mt-6 flex items-center justify-between">
-                <div>
-                  {book.price ? (
-                    <span className="text-2xl font-bold text-[var(--foreground)]">
-                      ${book.price.toFixed(2)}
-                    </span>
-                  ) : null}
-                </div>
+              <div className="mt-6 flex flex-col gap-3">
                 {book.isExternal ? (
-                  <a
-                    href={book.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition glow-hover text-center"
-                  >
-                    Purchase via Amazon
-                  </a>
+                  <>
+                    <a
+                      href={book.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition glow-hover text-center"
+                    >
+                      Purchase via Amazon
+                    </a>
+                    {book.selarLink && (
+                      <a
+                        href={book.selarLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full rounded-full border-2 border-[var(--border)] px-5 py-2.5 text-sm font-semibold text-[var(--foreground)] transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 text-center"
+                      >
+                        Purchase via Selar
+                      </a>
+                    )}
+                  </>
                 ) : (
                   <Link
                     href={`/ebooks/${book.id}/checkout`}
-                    className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition glow-hover text-center"
+                    className="w-full rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition glow-hover text-center"
                   >
                     Buy now
                   </Link>
