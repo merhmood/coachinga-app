@@ -10,6 +10,7 @@ const navLinks = [
   { href: "/podcasts", label: "Podcasts" },
   { href: "/ebooks", label: "Bookshop" },
   { href: "/discovery", label: "Discovery Session" },
+  { href: "/contact", label: "Contact Us" },
   {
     href: "https://open.spotify.com/user/31gy327g4va3p4yzaitzua3hkloq",
     label: "Spotify",
@@ -27,7 +28,7 @@ export default function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="font-logo text-3xl font-medium text-[var(--foreground)] transition hover:text-[var(--accent)]"
+          className="text-xl font-bold tracking-tight text-[var(--foreground)] transition hover:text-[var(--accent)]"
         >
           coachseunopoola
         </Link>

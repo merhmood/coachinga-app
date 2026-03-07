@@ -6,6 +6,7 @@ const internalLinks = [
   { href: "/podcasts", label: "Podcasts" },
   { href: "/ebooks", label: "Bookshop" },
   { href: "/discovery", label: "Discovery Session" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const externalLinks = [
