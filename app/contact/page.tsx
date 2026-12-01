@@ -37,10 +37,10 @@ export default function ContactPage() {
                     Email
                   </p>
                   <a
-                    href="mailto:info@coachseunopoola.co.uk"
+                    href="mailto:agreementpodcast@gmail.com"
                     className="text-lg font-semibold text-[var(--accent)] hover:underline"
                   >
-                    info@coachseunopoola.co.uk
+                    agreementpodcast@gmail.com
                   </a>
                 </div>
               </div>

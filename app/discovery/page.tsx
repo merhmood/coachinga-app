@@ -101,10 +101,10 @@ export default function DiscoveryPage() {
         </p>
         <div className="mt-8 flex flex-col items-center gap-4">
           <a
-            href="mailto:info@coachseunopoola.co.uk"
+            href="mailto:agreementpodcast@gmail.com"
             className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-8 py-4 font-bold text-[var(--background)] transition glow-hover"
           >
-            info@coachseunopoola.co.uk
+            agreementpodcast@gmail.com
           </a>
           <p className="text-sm text-[var(--foreground)]/60">
             Email to schedule your session or inquire about speaking

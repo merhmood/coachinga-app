@@ -45,10 +45,10 @@ export default function Footer() {
               life transitions.
             </p>
             <a
-              href="mailto:info@coachseunopoola.co.uk"
+              href="mailto:agreementpodcast@gmail.com"
               className="mt-3 inline-block text-sm font-medium text-[var(--accent)] hover:underline"
             >
-              info@coachseunopoola.co.uk
+              agreementpodcast@gmail.com
             </a>
           </div>
           <div className="flex flex-col gap-6 sm:flex-row sm:justify-center lg:gap-12">
